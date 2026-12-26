@@ -2642,6 +2642,7 @@ window.__ModuleLoader__.load({
       const [seekDrag, setSeekDrag] = React.useState(null);
       const [dragOver, setDragOver] = React.useState(false);
       const [folderPickerOpen, setFolderPickerOpen] = React.useState(false);
+      const [inlineAuth, setInlineAuth] = React.useState(null);
       const uiWorkspace = typeof getUiWorkspace === 'function' ? getUiWorkspace() : undefined;
 
       const track = state.currentIndex >= 0 ? state.playlist[state.currentIndex] : null;
@@ -2717,25 +2718,32 @@ window.__ModuleLoader__.load({
         if (engine.notify) engine.notify(T.libPickUnavailable, 'error');
       }, [T, applyLibraryDirectory, engine, getUiWorkspace, renderFactorySlot, uiWorkspace]);
 
+      const showInlineAuth = React.useCallback((action, run) => {
+        setInlineAuth({
+          action,
+          title: action === 'library' ? T.authLibraryTitle : T.authFilesTitle,
+          message: action === 'library' ? T.authLibraryMessage : T.authMessage,
+          run,
+        });
+      }, [T]);
+
       const authorizeThen = React.useCallback((action, run) => {
         if (hasLocalAuthorization(action)) {
           run();
           return;
         }
         if (typeof requestAuthorization !== 'function') {
-          const message = action === 'library' ? T.authLibraryMessage : T.authMessage;
-          if (typeof window !== 'undefined' && typeof window.confirm === 'function' && window.confirm(message)) {
-            rememberLocalAuthorization(action);
-            run();
-          }
+          showInlineAuth(action, run);
           return;
         }
-        Promise.resolve(requestAuthorization(action, T)).then((allowed) => {
-          if (allowed) run();
+        Promise.resolve(requestAuthorization(action, T)).then((outcome) => {
+          if (outcome === true) run();
+          else if (outcome !== false) showInlineAuth(action, run);
         }).catch((error) => {
           if (typeof console !== 'undefined') console.warn('[dsh-music-plus] authorization failed', error);
+          showInlineAuth(action, run);
         });
-      }, [T, requestAuthorization]);
+      }, [T, requestAuthorization, showInlineAuth]);
 
       const pickFiles = React.useCallback(() => {
         authorizeThen('files', runPickFiles);
@@ -2744,6 +2752,15 @@ window.__ModuleLoader__.load({
       const pickLibrary = React.useCallback(() => {
         authorizeThen('library', startLibraryPick);
       }, [authorizeThen, startLibraryPick]);
+
+      const allowInlineAuth = () => {
+        if (!inlineAuth) return;
+        const pending = inlineAuth;
+        setInlineAuth(null);
+        rememberLocalAuthorization(pending.action);
+        pending.run();
+      };
+      const cancelInlineAuth = () => setInlineAuth(null);
 
       const onFilesPicked = (event) => {
         const files = event.target && event.target.files ? Array.from(event.target.files) : [];
@@ -2971,7 +2988,18 @@ window.__ModuleLoader__.load({
           },
           onClose: () => setFolderPickerOpen(false),
         }, { fallback: null })
-        : null);
+        : null,
+      inlineAuth ? h('div', {
+        className: 'dmp-auth',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': inlineAuth.title,
+      },
+      h('div', { className: 'dmp-auth-title' }, inlineAuth.title),
+      h('div', { className: 'dmp-auth-msg' }, inlineAuth.message),
+      h('div', { className: 'dmp-auth-actions' },
+        h('button', { type: 'button', className: 'dmp-pl-tool', onClick: cancelInlineAuth }, T.authCancel),
+        h('button', { type: 'button', className: 'dmp-pl-tool dmp-auth-allow', onClick: allowInlineAuth }, T.authAllow))) : null);
     }
 
     // ---------------------------------------------------------------------
@@ -3464,6 +3492,24 @@ div:has(> [data-slot="sidebar.footer.action"] .dmp-root[data-wide="true"]) {
 .dmp-pl-tool:active:not(:disabled) { box-shadow: inset 1px 1px 0 #111, inset -1px -1px 0 #777; }
 .dmp-pl-tool:disabled { opacity: 0.5; cursor: default; }
 .dmp-pl-tool.is-error { color: #ff8a7c; }
+.dmp-auth {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px;
+  background: rgba(4, 12, 8, 0.96);
+  border: 1px solid var(--dmp-green-soft);
+  color: #d8d8d8;
+  overflow: auto;
+}
+.dmp-auth-title { color: var(--dmp-green); font-size: 10px; font-weight: 700; line-height: 1.35; }
+.dmp-auth-msg { color: #c8c8c8; font-size: 10px; line-height: 1.45; }
+.dmp-auth-actions { display: flex; gap: 4px; margin-top: auto; }
+.dmp-auth-actions .dmp-pl-tool { height: 20px; }
+.dmp-auth-allow { color: #eaffef; }
 .dmp-pl-view {
   position: relative;
   margin: 0 2px;
@@ -3729,12 +3775,8 @@ div:has(> [data-slot="sidebar.footer.action"] .dmp-root[data-wide="true"]) {
           }
         }
         // Without an open Session there is no conversation surface for the
-        // approval card; fall back to the browser's own confirmation prompt.
-        if (typeof window !== 'undefined' && typeof window.confirm === 'function' && window.confirm(message)) {
-          rememberLocalAuthorization(action);
-          return true;
-        }
-        return false;
+        // approval card; let the player show its inline prompt instead.
+        return null;
       };
 
       try {
