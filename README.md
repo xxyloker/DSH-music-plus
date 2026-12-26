@@ -16,25 +16,27 @@
 
 ## 安装
 
-从 npm 安装（示例固定版本号；`dsh plugin add` 使用的 pnpm 会跳过发布不足 24 小时的版本，刚发版时请带上确切版本号）：
+**DSH 桌面端**：打开 **Plugins → Add plugin**，输入 `dsh-music-plus`（或 `dsh-music-plus@0.1.1`），安装后重启 DSH 应用。桌面端使用应用自己的 `desktop` profile；命令行用 `--profile web` 安装只会装进 `web` profile，不会出现在桌面端。
+
+**命令行（`dsh web` 等 profile）**：把 `<profile>` 换成你的 profile 名（`dsh web` 用 `web`）：
 
 ```bash
-dsh plugin --profile web add dsh-music-plus@0.1.1
+dsh plugin --profile <profile> add dsh-music-plus@0.1.1
 ```
 
-发布满 24 小时后也可以省略版本号，安装最新版：
+`dsh plugin add` 使用的 pnpm 会跳过发布不足 24 小时的版本，所以上面固定了版本号；发布满 24 小时后可省略版本号，安装最新版：
 
 ```bash
-dsh plugin --profile web add dsh-music-plus
+dsh plugin --profile <profile> add dsh-music-plus
 ```
 
-或在工程根目录（`DSH-music-plus`）本地安装：
+在工程根目录（`DSH-music-plus`）本地安装时同理：
 
 ```bash
-dsh plugin --profile web add .
+dsh plugin --profile <profile> add .
 ```
 
-也可以在 DSH 的 **Plugins → Add plugin** 中指定本目录或包名。安装后刷新 DSH Web 页面（桌面端重启应用）即可在左侧栏底部看到 `DSH MUSIC+` 播放器。
+安装后刷新 DSH Web 页面（桌面端重启应用）即可在左侧栏底部看到 `DSH MUSIC+` 播放器。
 
 > 本插件同时声明了 host 与 client 两半。`webServer` 是可选服务：没有 Web 服务的 profile 仍能加载，只是宿主曲库接口不可用，客户端仍可导入本地文件。
 
