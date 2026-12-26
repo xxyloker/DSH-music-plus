@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="DSH Music Plus">
+  <defs>
+    <linearGradient id="dmpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a58d6"/>
+      <stop offset="0.55" stop-color="#172f86"/>
+      <stop offset="1" stop-color="#0b163f"/>
+    </linearGradient>
+    <linearGradient id="dmpNote" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6ff7d"/>
+      <stop offset="1" stop-color="#22d968"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#2b2b2b"/>
+  <rect x="5" y="5" width="54" height="54" rx="8" fill="url(#dmpBg)"/>
+  <rect x="9" y="11" width="46" height="34" rx="4" fill="#061009" stroke="#000" stroke-width="1.5"/>
+  <rect x="12" y="15" width="22" height="5" rx="1" fill="#1e6f42"/>
+  <rect x="12" y="25" width="15" height="9" rx="1" fill="#2bf274" opacity="0.85"/>
+  <path d="M36 31V20l12-2.5v9" fill="none" stroke="url(#dmpNote)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="31.8" r="3.2" fill="#2bf274"/>
+  <circle cx="45.4" cy="29.4" r="3.2" fill="#2bf274"/>
+  <rect x="18" y="41" width="3" height="9" rx="1" fill="#ffd34d"/>
+  <rect x="24" y="38" width="3" height="12" rx="1" fill="#2bf274"/>
+  <rect x="30" y="43" width="3" height="7" rx="1" fill="#2bf274"/>
+  <rect x="36" y="40" width="3" height="10" rx="1" fill="#2bf274"/>
+  <rect x="42" y="45" width="3" height="5" rx="1" fill="#2bf274" opacity="0.7"/>
+</svg>

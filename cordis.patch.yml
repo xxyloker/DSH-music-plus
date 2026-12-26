@@ -1,0 +1,4 @@
+# Bundle patch: mount dsh-music-plus into a DSH profile.
+- insert:
+    - id: dsh-music-plus
+      name: dsh-music-plus
