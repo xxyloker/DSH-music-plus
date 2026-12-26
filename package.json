@@ -36,6 +36,14 @@
     "flac"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxyloker/DSH-music-plus.git"
+  },
+  "homepage": "https://github.com/xxyloker/DSH-music-plus#readme",
+  "bugs": {
+    "url": "https://github.com/xxyloker/DSH-music-plus/issues"
+  },
   "engines": {
     "node": ">=22",
     "dsh": ">=0.3.0-rc.4"
