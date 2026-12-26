@@ -16,7 +16,13 @@
 
 ## 安装
 
-从 npm 安装：
+从 npm 安装（示例固定版本号；`dsh plugin add` 使用的 pnpm 会跳过发布不足 24 小时的版本，刚发版时请带上确切版本号）：
+
+```bash
+dsh plugin --profile web add dsh-music-plus@0.1.1
+```
+
+发布满 24 小时后也可以省略版本号，安装最新版：
 
 ```bash
 dsh plugin --profile web add dsh-music-plus
