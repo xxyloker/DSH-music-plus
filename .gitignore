@@ -8,3 +8,6 @@ coverage/
 
 # Local development tests are not published
 test/
+
+# Local agent notes
+.agents/
