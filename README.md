@@ -32,6 +32,8 @@ dsh plugin --profile web add dsh-music-plus
 
 安装后重启 `dsh web` 并刷新页面。
 
+> **Linux 宿主依赖**：播放 WMA（以及裸 AAC）需要宿主安装 `ffmpeg` 并在 `PATH` 中（或设置 `DSH_FFMPEG_PATH`），插件会用它把这类音频转码为缓存 MP3；没有 `ffmpeg` 时这些曲目无法播放。详见下方「WMA / AAC 播放说明」。
+
 在工程根目录（`DSH-music-plus`）本地安装（其它 profile 请把 `web` 换成对应名字）：
 
 ```bash
