@@ -3,5 +3,8 @@ node_modules/
 .DS_Store
 coverage/
 
+# Local npm config (contains publish token)
+.npmrc
+
 # Local development tests are not published
 test/
