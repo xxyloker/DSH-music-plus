@@ -16,25 +16,31 @@
 
 ## 安装
 
-从 npm 安装（示例固定版本号；`dsh plugin add` 使用的 pnpm 会跳过发布不足 24 小时的版本，刚发版时请带上确切版本号）：
+**Windows（DSH 桌面端）**：打开 **Plugins → Add plugin**，输入 `dsh-music-plus`（或 `dsh-music-plus@0.1.1`），安装后重启 DSH 应用。桌面端使用自己的 `desktop` profile，命令行 `--profile web` 安装的插件不会出现在桌面端。
+
+**Linux（`dsh web`）**：
 
 ```bash
 dsh plugin --profile web add dsh-music-plus@0.1.1
 ```
 
-发布满 24 小时后也可以省略版本号，安装最新版：
+`dsh plugin add` 使用的 pnpm 会跳过发布不足 24 小时的版本，所以上面固定了版本号；发布满 24 小时后可省略版本号，安装最新版：
 
 ```bash
 dsh plugin --profile web add dsh-music-plus
 ```
 
-或在工程根目录（`DSH-music-plus`）本地安装：
+安装后重启 `dsh web` 并刷新页面。
+
+> **Linux 宿主依赖**：播放 WMA（以及裸 AAC）需要宿主安装 `ffmpeg` 并在 `PATH` 中（或设置 `DSH_FFMPEG_PATH`），插件会用它把这类音频转码为缓存 MP3；没有 `ffmpeg` 时这些曲目无法播放。详见下方「WMA / AAC 播放说明」。
+
+在工程根目录（`DSH-music-plus`）本地安装（其它 profile 请把 `web` 换成对应名字）：
 
 ```bash
 dsh plugin --profile web add .
 ```
 
-也可以在 DSH 的 **Plugins → Add plugin** 中指定本目录或包名。安装后刷新 DSH Web 页面（桌面端重启应用）即可在左侧栏底部看到 `DSH MUSIC+` 播放器。
+安装完成后在左侧栏底部（Settings 上方）即可看到 `DSH MUSIC+` 播放器。
 
 > 本插件同时声明了 host 与 client 两半。`webServer` 是可选服务：没有 Web 服务的 profile 仍能加载，只是宿主曲库接口不可用，客户端仍可导入本地文件。
 
