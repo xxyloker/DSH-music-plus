@@ -23,12 +23,12 @@
 
 ## 安装
 
-**Windows（DSH 桌面端）**：打开 **Plugins → Add plugin**，输入 `dsh-music-plus`（或 `dsh-music-plus@0.1.1`），安装后重启 DSH 应用。桌面端使用自己的 `desktop` profile，命令行 `--profile web` 安装的插件不会出现在桌面端。
+**Windows（DSH 桌面端）**：打开 **Plugins → Add plugin**，输入 `dsh-music-plus`（或 `dsh-music-plus@0.1.3`），安装后重启 DSH 应用。桌面端使用自己的 `desktop` profile，命令行 `--profile web` 安装的插件不会出现在桌面端。
 
 **Linux（`dsh web`）**：
 
 ```bash
-dsh plugin --profile web add dsh-music-plus@0.1.1
+dsh plugin --profile web add dsh-music-plus@0.1.3
 ```
 
 `dsh plugin add` 使用的 pnpm 会跳过发布不足 24 小时的版本，所以上面固定了版本号；发布满 24 小时后可省略版本号，安装最新版：
@@ -39,7 +39,7 @@ dsh plugin --profile web add dsh-music-plus
 
 安装后重启 `dsh web` 并刷新页面。
 
-> **Linux 宿主依赖**：播放 WMA（以及裸 AAC）需要宿主安装 `ffmpeg` 并在 `PATH` 中（或设置 `DSH_FFMPEG_PATH`），插件会用它把这类音频转码为缓存 MP3；没有 `ffmpeg` 时这些曲目无法播放。详见下方「WMA / AAC 播放说明」。
+> **Linux 宿主依赖**：播放 WMA（以及裸 AAC）需要宿主安装 `ffmpeg` 并在 `PATH` 中（或设置 `DSH_FFMPEG_PATH` 为 ffmpeg 可执行文件的绝对路径，文件名需为 `ffmpeg` 或 `ffmpeg.exe`），插件会用它把这类音频转码为缓存 MP3；没有 `ffmpeg` 时这些曲目无法播放。详见下方「WMA / AAC 播放说明」。
 
 在工程根目录（`DSH-music-plus`）本地安装（其它 profile 请把 `web` 换成对应名字）：
 
@@ -65,7 +65,7 @@ dsh plugin --profile web add .
 
 浏览器内核（Chromium / Electron）原生不能解码 WMA，部分浏览器对裸 AAC（ADTS）的支持也不稳定。宿主端会在检测到 `ffmpeg` 时自动把这类文件转码为缓存 MP3（带 Range 播放，可拖动进度）：
 
-- 安装 `ffmpeg` 并确保它在 `PATH` 中，或设置环境变量 `DSH_FFMPEG_PATH=/path/to/ffmpeg`，然后重启 DSH。
+- 安装 `ffmpeg` 并确保它在 `PATH` 中，或设置环境变量 `DSH_FFMPEG_PATH=/path/to/ffmpeg`（绝对路径，文件名需为 `ffmpeg` 或 `ffmpeg.exe`），然后重启 DSH。
 - 转换结果缓存在 `~/.dsh/music-plus/cache/`（可用 `dataDir` 配置覆盖），同一文件只转码一次。
 - 没有 ffmpeg 时，WMA 曲目会显示明确的错误提示；**通过「曲库」加入的宿主曲库 WMA** 在没有 ffmpeg 前无法播放。浏览器本地导入的 WMA 也无法直接播放（浏览器拿不到宿主转码），请把 WMA 放入宿主曲库目录。
 
@@ -105,7 +105,7 @@ dsh plugin --profile web add .
 | `musicDirs` | `directories` 的别名 |
 | `dataDir` | 转码缓存目录，默认 `$DSH_HOME/music-plus`（未设置 `DSH_HOME` 时为 `~/.dsh/music-plus`） |
 
-也可用环境变量：`DSH_MUSIC_PLUS_DIRS`（用系统路径分隔符 `:` / `;` 分隔）、`DSH_MUSIC_PLUS_DATA_DIR`、`DSH_FFMPEG_PATH`。
+也可用环境变量：`DSH_MUSIC_PLUS_DIRS`（用系统路径分隔符 `:` / `;` 分隔）、`DSH_MUSIC_PLUS_DATA_DIR`、`DSH_FFMPEG_PATH`（ffmpeg 可执行文件绝对路径）。
 
 ## 已知行为
 
