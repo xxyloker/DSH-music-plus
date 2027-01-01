@@ -1,6 +1,7 @@
 # DSH Music Plus · 经典复古风格音乐播放器
 
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/xxyloker/dsh-music-plus)
+[![DSH Market 收录徽章](https://raw.githubusercontent.com/2BingLing/dsh-market/master/assets/readme/badge-listed-zh.svg)](https://dsh.market/)
 
 一个长在 DeepSeek Harness（DSH）**左侧会话栏**里的经典复古风格音乐播放器。它把主窗口、LCD 频谱、播放列表编辑器和 10 段均衡器都塞进了左侧栏底部（`sidebar.footer.action`，位于 Settings 上方），工作、聊天时随手切歌。
 
